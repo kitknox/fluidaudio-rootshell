@@ -13,6 +13,7 @@ let package = Package(
     platforms: [
         .macOS(.v14),
         .iOS(.v17),
+        .visionOS(.v1),
     ],
     products: [
         .library(
@@ -61,13 +62,13 @@ let package = Package(
         ),
         // Keep native NeMo inverse text normalization for rootshell dictation.
         // With TTS callers excluded, dead stripping removes the unused FST grammars.
-        // Prebuilt xcframework from FluidInference/text-processing-rs v0.3.1
-        // (macOS, iOS, iOS Simulator and Mac Catalyst slices).
+        // Upstream text-processing-rs v0.3.1 plus visionOS device and simulator
+        // slices built from the same source by Scripts/build-nemo-visionos.sh.
         .binaryTarget(
             name: "NemoTextProcessing",
             url:
-                "https://github.com/FluidInference/text-processing-rs/releases/download/v0.3.1/NemoTextProcessing.xcframework.zip",
-            checksum: "5fa8c10d4ec26c1bb2413125f351a7222a4c68a23b74476680fbada7e26fc6aa"
+                "https://github.com/kitknox/fluidaudio-rootshell/releases/download/v0.17.4-rootshell.3/NemoTextProcessing.xcframework.zip",
+            checksum: "3e8958905b5d494982a8f500104f271524c067eb677e0e9fdb0a8ec47bfb5441"
         ),
         .target(
             name: "MachTaskSelfWrapper",

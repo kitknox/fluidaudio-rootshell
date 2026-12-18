@@ -2,7 +2,8 @@
 
 The `NemoTextProcessing` binary target is the prebuilt xcframework of
 [`text-processing-rs`](https://github.com/FluidInference/text-processing-rs)
-(v0.3.0), used by `NemoTextNormalizer` for byte-exact NeMo text normalization.
+(v0.3.1), with visionOS device and simulator slices compiled from the same
+source using `Scripts/build-nemo-visionos.sh`.
 
 - **Source:** https://github.com/FluidInference/text-processing-rs
 - **License:** Apache License, Version 2.0
